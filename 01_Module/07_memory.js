@@ -1,77 +1,100 @@
-/* ===============================================
-💾 MEMORY MANAGEMENT IN JAVASCRIPT
-===============================================
+// ====================================================
+// 1️⃣ MEMORY MANAGEMENT IN JAVASCRIPT
+// ====================================================
+//
+// 💾 JavaScript handles memory automatically
+// → No manual allocation or freeing (unlike C/C++).
+// → The Garbage Collector removes unused objects.
+//
+// 🧠 Two types of memory used in JS:
+//    1️⃣ Stack → For Primitive Data (value-based)
+//    2️⃣ Heap  → For Non-Primitive Data (reference-based)
+// ====================================================
 
-Old languages like C → memory managed manually
-Modern JS → memory handled automatically 
-(by Garbage Collector)
-*/
 
-
-// ================================
-// 📍 STACK MEMORY (for Primitive)
-// ================================
-/*
-👉 Stores actual value
-👉 Each variable gets its own copy
-👉 Changing one does not affect the other
-*/
+// ====================================================
+// 🔹 STACK MEMORY (Used for Primitive Types)
+// ====================================================
+//
+// 👉 Stores actual *values*.
+// 👉 Each variable gets its *own copy*.
+// 👉 Changing one variable does NOT affect the other.
 
 let myYoutube = "Gamer";
-let anotherName = myYoutube; // copy created
+let anotherName = myYoutube; // A copy of value is created
 anotherName = "Coder";
 
-console.log(myYoutube);   // Gamer
-console.log(anotherName); // Coder
+console.log(myYoutube);   // Output: Gamer
+console.log(anotherName); // Output: Coder
+
 
 /*
-🧩 DIAGRAM (Stack Memory)
+🧩 DIAGRAM — STACK MEMORY
 
 ┌────────────────────┐      ┌────────────────────┐
-│  myYoutube: 'Gamer'│      │ anotherName: 'Coder'│
+│ myYoutube: 'Gamer' │      │ anotherName: 'Coder' │
 └────────────────────┘      └────────────────────┘
 
-✔ Each variable stores its own value (copy)
+✔ Each variable stores its own *independent* value (copied).
 */
 
 
-// ================================
-// 📍 HEAP MEMORY (for Non-Primitive)
-// ================================
-/*
-👉 Stores reference (memory address)
-👉 Both variables point to same data
-👉 Changing one affects the other
-*/
+// ====================================================
+// 🔹 HEAP MEMORY (Used for Non-Primitive Types)
+// ====================================================
+//
+// 👉 Stores *references* (memory addresses).
+// 👉 Variables hold the reference, not the actual value.
+// 👉 Changing one variable affects all that share the reference.
 
-let userOne = { name: "Rachit", age:32 };
-let userTwo = userOne; // same reference
+let userOne = { name: "Rachit", age: 32 };
+let userTwo = userOne;  // Points to the same reference
 userTwo.name = "Singh";
 
-console.log(userOne.name); // Singh
-console.log(userTwo.name); // Singh
+console.log(userOne.name); // Output: Singh
+console.log(userTwo.name); // Output: Singh
+
 
 /*
-🧩 DIAGRAM (Heap Memory)
+🧩 DIAGRAM — HEAP MEMORY
 
 ┌────────────────────┐
 │ userOne ----------┐│
 │ userTwo ----------┘│
 └────────────────────┘
         ↓
-┌───────────────────────────┐
-│   { name: "Singh" }       │
-└───────────────────────────┘
+┌────────────────────────────┐
+│  { name: "Singh", age: 32 }│
+└────────────────────────────┘
 
-⚠ Both variables point to same memory address
+⚠ Both variables point to the *same memory location*.
 */
 
 
-// ================================
-// ✅ SUMMARY
-// ================================
-/*
-STACK → Primitive → Stored by value (copy)
-HEAP  → Non-Primitive → Stored by reference (address)
-JS → Dynamic & Automatic memory management (Garbage Collected)
-*/
+// ====================================================
+// 🔹 GARBAGE COLLECTION
+// ====================================================
+//
+// JavaScript uses an automatic *Garbage Collector* that:
+// → Frees memory of unused objects
+// → Runs in the background (not manually controlled)
+// → Uses "reachability" to determine what can be deleted
+//
+// Example: If no variable refers to an object → GC removes it.
+
+
+// ====================================================
+// 🧠 SUMMARY NOTES
+// ====================================================
+//
+// 🔸 STACK → Primitive → Stored by *value*
+// 🔸 HEAP  → Non-Primitive → Stored by *reference*
+// 🔸 JS uses *Automatic Garbage Collection*
+//
+// ✅ Example Recap:
+// myYoutube = "Gamer" → copy created
+// userOne = {name:"Rachit"} → shared reference
+// Changing userTwo.name → changes userOne.name too
+//
+// ====================================================
+

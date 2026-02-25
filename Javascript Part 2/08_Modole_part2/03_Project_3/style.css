@@ -1,0 +1,51 @@
+/* =========================================================
+   CSS MIME TYPE ERROR – REVINDER NOTES
+   =========================================================
+
+   ERROR MESSAGE:
+   Refused to apply style from 'styles.css'
+   because its MIME type ('text/html') is not a supported
+   stylesheet MIME type, and strict MIME checking is enabled.
+
+   ---------------------------------------------------------
+   WHAT THIS MEANS:
+
+   Browser expected:
+   styles.css  →  text/css
+
+   But server returned:
+   index.html  →  text/html
+
+   This caused a MIME type mismatch.
+   Browser blocked the file.
+
+   ---------------------------------------------------------
+   WHY IT HAPPENED:
+
+   1. <link rel="stylesheet" href="styles.css"> was written
+   2. styles.css file did NOT exist
+   3. Live Server returned index.html instead
+   4. Browser received HTML instead of CSS
+   5. Browser refused to apply it
+
+   ---------------------------------------------------------
+   HOW IT WAS FIXED:
+
+   ✔ Created styles.css file (even empty works)
+   OR
+   ✔ Removed <link> tag if using internal CSS
+
+   ---------------------------------------------------------
+   IMPORTANT LEARNING:
+
+   - Missing file ≠ small mistake
+   - Wrong path / wrong filename → server returns HTML
+   - CSS must return MIME type: text/css
+   - Browser strictly checks MIME type
+
+   ---------------------------------------------------------
+   ONE-LINE REVISION:
+
+   CSS MIME Error = CSS file missing → server returned HTML → browser blocked it.
+
+   ========================================================= */

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Event Propagation Learning</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f5f5;
+    }
+
+    header {
+      background: black;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    section {
+      background: white;
+      margin: 20px;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .box {
+      padding: 20px;
+      margin-top: 10px;
+      border: 2px solid black;
+      cursor: pointer;
+    }
+
+    #gp1 { background: #ffe0e0; }
+    #p1  { background: #e0ffe0; }
+    #c1  { background: #e0e0ff; }
+
+    #gp2 { background: #ffe0e0; }
+    #p2  { background: #e0ffe0; }
+    #c2  { background: #e0e0ff; }
+
+    #gp3 { background: #ffe0e0; }
+    #p3  { background: #e0ffe0; }
+    #c3  { background: #e0e0ff; }
+
+    .log {
+      margin-top: 10px;
+      padding: 10px;
+      background: #111;
+      color: #0f0;
+      height: 60px;
+      overflow: auto;
+      font-size: 14px;
+    }
+
+    button {
+      padding: 10px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Event Propagation Tutorial (Capturing • Target • Bubbling)</h1>
+</header>
+
+<!-- ================= LESSON 1 ================= -->
+<section>
+  <h2>Lesson 1: Bubbling Phase (Default)</h2>
+  <p>Click the button and see how event goes from child → parent → grandparent</p>
+
+  <div id="gp1" class="box">
+    Grandparent
+    <div id="p1" class="box">
+      Parent
+      <button id="c1">Click Me</button>
+    </div>
+  </div>
+
+  <div id="log1" class="log"></div>
+</section>
+
+<!-- ================= LESSON 2 ================= -->
+<section>
+  <h2>Lesson 2: Capturing Phase</h2>
+  <p>Now event flows top → down (grandparent → parent → child)</p>
+
+  <div id="gp2" class="box">
+    Grandparent
+    <div id="p2" class="box">
+      Parent
+      <button id="c2">Click Me</button>
+    </div>
+  </div>
+
+  <div id="log2" class="log"></div>
+</section>
+
+<!-- ================= LESSON 3 ================= -->
+<section>
+  <h2>Lesson 3: Mixed + Full Flow</h2>
+  <p>Shows both capturing + target + bubbling together</p>
+
+  <div id="gp3" class="box">
+    Grandparent
+    <div id="p3" class="box">
+      Parent
+      <button id="c3">Click Me</button>
+    </div>
+  </div>
+
+  <div id="log3" class="log"></div>
+</section>
+
+<script>
+  // ================= LESSON 1 (BUBBLING) =================
+  const log1 = document.getElementById("log1");
+
+  document.getElementById("gp1").addEventListener("click", () => {
+    log1.innerHTML += "Grandparent (Bubbling)<br>";
+  });
+
+  document.getElementById("p1").addEventListener("click", () => {
+    log1.innerHTML += "Parent (Bubbling)<br>";
+  });
+
+  document.getElementById("c1").addEventListener("click", () => {
+    log1.innerHTML += "Child (Target)<br>";
+  });
+
+  // ================= LESSON 2 (CAPTURING) =================
+  const log2 = document.getElementById("log2");
+
+  document.getElementById("gp2").addEventListener("click", () => {
+    log2.innerHTML += "Grandparent (Capturing)<br>";
+  }, true);
+
+  document.getElementById("p2").addEventListener("click", () => {
+    log2.innerHTML += "Parent (Capturing)<br>";
+  }, true);
+
+  document.getElementById("c2").addEventListener("click", () => {
+    log2.innerHTML += "Child (Target)<br>";
+  }, true);
+
+  // ================= LESSON 3 (FULL FLOW) =================
+  const log3 = document.getElementById("log3");
+
+  // capturing
+  document.getElementById("gp3").addEventListener("click", () => {
+    log3.innerHTML += "Grandparent (Capturing)<br>";
+  }, true);
+
+  document.getElementById("p3").addEventListener("click", () => {
+    log3.innerHTML += "Parent (Capturing)<br>";
+  }, true);
+
+  document.getElementById("c3").addEventListener("click", () => {
+    log3.innerHTML += "Child (Target - Capturing)<br>";
+  }, true);
+
+  // bubbling
+  document.getElementById("c3").addEventListener("click", () => {
+    log3.innerHTML += "Child (Target - Bubbling)<br>";
+  });
+
+  document.getElementById("p3").addEventListener("click", () => {
+    log3.innerHTML += "Parent (Bubbling)<br>";
+  });
+
+  document.getElementById("gp3").addEventListener("click", () => {
+    log3.innerHTML += "Grandparent (Bubbling)<br>";
+  });
+
+</script>
+
+</body>
+</html>

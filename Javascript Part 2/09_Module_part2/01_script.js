@@ -32,7 +32,9 @@ document.getElementById('owl').addEventListener('click', function () {
 - More control over propagation
 - Industry standard
 */
-
+// old Methods 
+// attachEvent()
+// jQuery -on 
 
 /* ===================================================
 2️⃣ EVENT OBJECT (e)
@@ -202,8 +204,12 @@ stopPropagation()      → Stops event flow
 preventDefault()       → Stops browser default action
 =================================================== */
 
-      
 
+//Self Study
+// type timestamp defaultPrevented
+// target toElement srcElement currentTarget
+// clientX, clientY, screenX, screenY
+// altkey , ctrlkey keycode
 
 
 

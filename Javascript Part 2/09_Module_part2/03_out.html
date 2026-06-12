@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Event Propagation Full Course</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      margin: 0;
+      background: #f5f5f5;
+    }
+
+    header {
+      background: #111;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .box {
+      width: 200px;
+      height: 200px;
+      margin: 20px auto;
+      background: #dbeafe;
+      border: 3px solid black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    button {
+      padding: 10px;
+      margin: 5px;
+      cursor: pointer;
+    }
+
+    .log {
+      background: black;
+      color: lime;
+      padding: 10px;
+      height: 180px;
+      overflow: auto;
+      font-size: 14px;
+    }
+
+    .highlight {
+      background: yellow;
+    }
+
+    .note {
+      background: #fff7cc;
+      padding: 10px;
+      border-left: 5px solid orange;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Event Capturing vs Bubbling - Complete Learning Course</h1>
+</header>
+
+<div class="container">
+
+  <!-- ================= LESSON 1 ================= -->
+  <div class="card">
+    <h2>📘 Lesson 1: What is Event Propagation?</h2>
+
+    <p>
+      Event propagation is the process by which an event moves through the DOM when you click an element.
+      It has 3 phases:
+    </p>
+
+    <ul>
+      <li>1. Capturing Phase (Top → Down)</li>
+      <li>2. Target Phase (Actual element)</li>
+      <li>3. Bubbling Phase (Bottom → Up)</li>
+    </ul>
+
+    <div class="note">
+      👉 In real web apps, default behavior is <b>bubbling</b>.
+    </div>
+  </div>
+
+  <!-- ================= LESSON 2 ================= -->
+  <div class="card">
+    <h2>📗 Lesson 2: Capturing vs Bubbling Difference</h2>
+
+    <p><b>Bubbling (default)</b> → event runs after reaching target</p>
+    <p><b>Capturing</b> → event runs BEFORE reaching target</p>
+
+    <div class="note">
+      ✔ Capturing uses <b>true</b> in addEventListener<br>
+      ✔ Bubbling uses <b>false (default)</b>
+    </div>
+
+    <div class="note">
+      💡 Why capturing exists?<br>
+      → To intercept event BEFORE child handles it
+    </div>
+  </div>
+
+  <!-- ================= LESSON 3 ================= -->
+  <div class="card">
+    <h2>📙 Lesson 3: Live Simulator (ONLY ONE ELEMENT)</h2>
+
+    <p>Click the box below and see how event behaves:</p>
+
+    <div class="box" id="targetBox">
+      CLICK ME
+    </div>
+
+    <div>
+      <button onclick="setMode('capture')">Enable Capturing</button>
+      <button onclick="setMode('bubble')">Enable Bubbling</button>
+      <button onclick="clearLog()">Clear Log</button>
+    </div>
+
+    <div class="log" id="log"></div>
+
+    <div class="note">
+      <b>IMPORTANT:</b><br>
+      This box is a SINGLE element.<br>
+      So we simulate capturing vs bubbling using listener order.
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const box = document.getElementById("targetBox");
+  const log = document.getElementById("log");
+
+  let mode = "bubble";
+
+  function setMode(m) {
+    mode = m;
+    log.innerHTML += `<br>--- Mode changed: ${m.toUpperCase()} ---<br>`;
+  }
+
+  function clearLog() {
+    log.innerHTML = "";
+  }
+
+  function write(msg) {
+    log.innerHTML += msg + "<br>";
+  }
+
+  // CAPTURING simulation
+  box.addEventListener("click", function () {
+    if (mode === "capture") {
+      write("🟡 Capturing phase: runs BEFORE target");
+    }
+  }, true); // 👈 IMPORTANT (true = capturing)
+
+  // TARGET (always runs)
+  box.addEventListener("click", function () {
+    write("🟢 Target phase: element clicked");
+  });
+
+  // BUBBLING simulation
+  box.addEventListener("click", function () {
+    if (mode === "bubble") {
+      write("🔵 Bubbling phase: runs AFTER target");
+    }
+  });
+
+</script>
+
+</body>
+</html>

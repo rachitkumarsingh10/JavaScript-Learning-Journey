@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="parents">
+        <div id="child1" style="height: 150px; width: 150px; background-color: orange;"> First </div>
+        <div id="child2" style="height: 150px; width: 150px; background-color: green;"> Second </div>
+        <div id="child3" style="height: 150px; width: 150px; background-color: red;"> Third </div>
+        <div id="child4" style="height: 150px; width: 150px; background-color: pink;"> Fourth </div>
+        <div id="child5" style="height: 150px; width: 150px; background-color: brown;"> Fifth </div>
+    </div>
+</body>
+<script>
+
+    //  document.getElementById("child1").addEventListener("click",()=>{
+    //     const first = document.getElementById("child1");
+    //       first.textContent="I am First Clickedd"
+    // })
+
+const p = document.getElementById("parents");
+
+for (let child of p.children) {
+    child.addEventListener("click", () => {
+        child.textContent = `I am clicked ${child.id}`;
+    });
+}
+
+</script>
+</html>

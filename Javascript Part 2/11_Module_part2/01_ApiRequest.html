@@ -1,0 +1,137 @@
+<!-- ==================================================== -->
+<!-- 🌟 PROJECT — XMLHttpRequest (OLD AJAX METHOD) -->
+<!-- ==================================================== -->
+<!-- We are fetching data from GitHub API -->
+<!-- URL: https://api.github.com/users/hiteshchoudhary -->
+<!-- ==================================================== -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XMLHttpRequest Notes</title>
+</head>
+
+<body style="background-color: #212121; color: white;">
+
+    <!-- ==================================================== -->
+    <!-- 📌 XHR READY STATES -->
+    <!-- ==================================================== -->
+    <!-- 0 → UNSENT  : Client created, open() not called -->
+    <!-- 1 → OPENED  : open() has been called -->
+    <!-- 2 → HEADERS_RECEIVED : send() called, headers received -->
+    <!-- 3 → LOADING : Downloading data (partial data available) -->
+    <!-- 4 → DONE    : Request finished & response ready -->
+    <!-- ==================================================== -->
+
+</body>
+
+
+<script>
+
+// ====================================================
+// 1️⃣ API URL
+// ====================================================
+
+const requestUrl = 'https://api.github.com/users/hiteshchoudhary'
+
+// This API gives public GitHub user data
+// It returns data in JSON format
+
+
+
+// ====================================================
+// 2️⃣ CREATE XMLHttpRequest OBJECT
+// ====================================================
+
+const xhr = new XMLHttpRequest();
+
+// XMLHttpRequest is old way to make HTTP requests
+// Used before fetch() existed
+
+
+
+// ====================================================
+// 3️⃣ CONFIGURE REQUEST
+// ====================================================
+
+xhr.open('GET', requestUrl)
+
+// open(method, url)
+// 'GET' → We want to fetch data
+// This does NOT send request yet
+
+
+
+// ====================================================
+// 4️⃣ TRACK STATE CHANGES
+// ====================================================
+
+xhr.onreadystatechange = function(){
+
+    console.log(xhr.readyState);
+
+    // readyState changes from 0 → 4
+    // This function runs every time state changes
+
+    if (xhr.readyState === 4) {
+
+        // 4 means request completed successfully
+
+        const data = JSON.parse(this.responseText)
+
+        // responseText → raw JSON string
+        // JSON.parse() → converts string into JavaScript object
+
+        console.log(typeof data);
+        // object
+
+        console.log(data.followers);
+        // Access followers property from API response
+
+    }
+}
+
+
+
+// ====================================================
+// 5️⃣ SEND REQUEST
+// ====================================================
+
+xhr.send();
+
+// send() actually sends the request to server
+// After this, readyState starts changing
+
+
+
+// ====================================================
+// 🔥 COMPLETE FLOW
+// ====================================================
+
+// 1. Create XHR object
+// 2. Configure with open()
+// 3. Add onreadystatechange listener
+// 4. Call send()
+// 5. Server responds
+// 6. readyState becomes 4
+// 7. Parse JSON
+// 8. Access data
+
+
+
+// ====================================================
+// 🧠 IMPORTANT CONCEPTS
+// ====================================================
+
+// ✔ API returns JSON (string format)
+// ✔ JSON.parse() converts JSON → JS Object
+// ✔ readyState tells request status
+// ✔ XMLHttpRequest is old AJAX method
+// ✔ Modern method is fetch()
+
+</script>
+
+</html>
